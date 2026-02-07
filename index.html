@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      width: 330px;
+    }
+
+    h1 {
+      color: #e6005c;
+    }
+
+    .rose {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin: 12px;
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #e6005c;
+      color: white;
+    }
+
+    #noBtn {
+      background: #777;
+    }
+
+    .sticker {
+      font-size: 70px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="rose">🌹</div>
+    <h1>Happy Rose Day</h1>
+    <p>Someone wants to ask you something 😌</p>
+    <h2>Do you love me?</h2>
+
+    <button onclick="yes()">Yes 💖</button>
+    <button id="noBtn" onclick="no()">No 🙈</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="music" src="feelgood.mp3"></audio>
+
+  <script>
+    function yes() {
+      const music = document.getElementById("music");
+      music.play();
+
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+          font-family:'Segoe UI',sans-serif;
+          text-align:center;
+          padding:20px;
+        ">
+          <div>
+            <h1 style="color:#e6005c;">Gotcha 😄🎵</h1>
+            <p style="font-size:22px;">
+              Don't trust these types of things 😌<br><br>
+              Just a Rose Day prank 🌹<br>
+              Stay smiling ✨
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function no() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="sticker">😝👉🌹</div>
+        <h2>No option available!</h2>
+        <p>
+          You don't have another option 😌<br>
+          Please click <b>YES</b> only 💖
+        </p>
+        <button onclick="yes()">Yes 💕</button>
+      `;
+    }
+  </script>
+
+</body>
+</html>
